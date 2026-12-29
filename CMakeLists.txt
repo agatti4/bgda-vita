@@ -58,7 +58,7 @@ option(RAZOR_PROFILER_ENABLED "Enable function instrumentation for profiling" OF
 
 # Base compiler flags without instrumentation
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -Wl,-q -Wl,--allow-multiple-definition -O3 -ffast-math -mfloat-abi=softfp -Wno-deprecated -mfpu=neon -march=armv7-a -mtune=cortex-a9 -ftree-vectorize -fsingle-precision-constant -fno-omit-frame-pointer -save-temps")
-
+string(REPLACE "-Wno-incompatible-pointer-types" "" CMAKE_C_FLAGS "${CMAKE_C_FLAGS}")
 set(CMAKE_CXX_FLAGS "${CMAKE_C_FLAGS} -std=gnu++20 -Wno-write-strings -Wno-psabi -Wl,-q -O3 -fno-omit-frame-pointer")
 
 # Add instrumentation flags only if profiler is enabled
