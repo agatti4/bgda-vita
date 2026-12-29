@@ -350,7 +350,7 @@ void D3DDevice_SelectVertexShader(void *shader, void *unkn) {
     // set the UV scale factor to 1.0 by default.
     // The patch in D3DDevice_SetTexture_hook will override it with the correct value 
     // for video textures, but for regular textures we want it to be 1.0
-    if (shader == *LOC(0x004c28c0)){
+    if ((uintptr_t)shader == *(uint32_t *)LOC(0x004c28c0)) {
         float scale[4] = {1.0f, 1.0f, 0.0f, 0.0f};
         SO_CONTINUE(float, D3DDevice_SetVertexShaderConstantNotInline_hook, 1, (uint32_t)scale, 1);
     }

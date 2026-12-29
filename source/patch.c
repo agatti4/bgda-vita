@@ -834,7 +834,7 @@ void coreStartLoadingScreen()
 {
     SO_CONTINUE(void *, coreStartLoadingScreen_hook);
 
-    pthread_t* thread = (pthread_t *)(*(LOC(0x0054cdfc)) + 0x10); // gLoadingScreenThread + offset to pthread_t
+    pthread_t* thread = (pthread_t *)(*(uint32_t *)LOC(0x0054cdfc) + 0x10); // gLoadingScreenThread + offset to pthread_t
 
     // Detach the loading screen thread to prevent resource leaks (thread stack) every time a loading screen is started.
 	// The original code does not detach it and it was leaking around 512 KB of memory per loading screen, eventually freezing the game.

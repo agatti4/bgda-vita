@@ -85,10 +85,10 @@ void usprintf_patched(uint16_t *output_buffer, const uint16_t *format_string,
 					// HACK to fix the stupid bug with plural/singular strings
                     // Happened when the args are passed as a float and then cast 
 					if (str_ptr == 0x9848F200) {
-						str_ptr = LOC(0x0009f1e2);
+						str_ptr = (char *)LOC(0x0009f1e2);
 					}
 					else if (str_ptr == 0x9849AF00) {
-						str_ptr = LOC(0x0009f1e3);
+						str_ptr = (char *)LOC(0x0009f1e3);
 					}
 
                     if (str_ptr != NULL) {
