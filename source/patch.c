@@ -23,6 +23,9 @@
 #include <libsysmodule.h>
 #include <libperf.h>
 #include <vitaGL.h>
+void *vgl_malloc(size_t size, vglMemType type);
+void vgl_free(void *ptr);
+void __aeabi_memcpy(void *dest, const void *src, size_t n);
 #include "reimpl/pthr.h"
 #include "utils/logger.h"
 

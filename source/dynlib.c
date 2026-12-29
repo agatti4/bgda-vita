@@ -190,6 +190,8 @@ static int g_shadow_clear_count = 0;
 #define OPTIMIZE_CLEAR_FLAGS 0  // Reduce clear flags (color only, not depth+stencil)
 #define SHADOW_TEXTURE_SCALE 2  // 1=full (512x128), 2=half (256x64), 4=quarter (128x32)
 
+void vgl_free(void *ptr);
+
 int __atomic_dec(volatile int *ptr) {
 	return __sync_fetch_and_sub (ptr, 1);
 }

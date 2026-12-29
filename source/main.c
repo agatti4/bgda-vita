@@ -34,6 +34,8 @@
 
 #include "utils/vorbis_patch.h"
 
+void init_jni_fields(JNIEnv *env);
+
 __attribute__((__no_instrument_function__, __no_profile_instrument_function__))
 void *__wrap_calloc(uint32_t nmember, uint32_t size) { return vglCalloc(nmember, size); }
 
