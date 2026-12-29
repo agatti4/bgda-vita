@@ -16,10 +16,14 @@
 #include <utils/trophies.h>
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <pthread.h>
 #include <vitasdk.h>
 #include <libsysmodule.h>
 #include <libperf.h>
 #include <vitaGL.h>
+#include "reimpl/pthr.h"
 #include "utils/logger.h"
 
 #include "utils/macros.h"
@@ -281,7 +285,7 @@ typedef void (*ReadCommandFn)(D3DDevice* dev);
 ReadCommandFn fnReadCommand;
 void ReadCommandCustom(struct d3dDeviceFake *thisPtr) {	
 	// Call the original ReadCommand function
-	fnReadCommand(thisPtr);
+	fnReadCommand((D3DDevice *)thisPtr);
 }
 
 void D3DDevice_AsyncRenderCB(void *device_ptr) {
@@ -334,7 +338,7 @@ void D3DDevice_AsyncRenderCB(void *device_ptr) {
 		// 	logv_error("sceRazorCpuPushMarkerWithHud failed: %d", res);
 		// }
 		// Just read the command without profiling
-		fnReadCommand(thisPtr);
+		fnReadCommand((D3DDevice *)thisPtr);
 
 		// if (cmdType == 0x0C)
 		// {
@@ -344,7 +348,7 @@ void D3DDevice_AsyncRenderCB(void *device_ptr) {
 		sceRazorCpuPopMarker();
 #else
 		// Just read the command without profiling
-		fnReadCommand(thisPtr);
+		fnReadCommand((D3DDevice *)thisPtr);
 #endif
     }
 
