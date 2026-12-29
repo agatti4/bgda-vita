@@ -113,12 +113,12 @@ struct ControllerState {
 static ControllerState controllers[4];
 static int num_controllers = 0;
 
-__attribute__((no_instrument_function, always_inline))
+__attribute__((no_instrument_function))
 float lerp(float x1, float y1, float x3, float y3, float x2) {
 	return ((x2-x1)*(y3-y1) / (x3-x1)) + y1;
 }
 
-__attribute__((no_instrument_function, always_inline))
+__attribute__((no_instrument_function))
 float coord_normalize(float val, float deadzone_min, float deadzone_max) {
 	float sign = (val < 0) ? -1.0f : 1.0f;
 
@@ -385,7 +385,7 @@ void sendJoyEvent(const JoyState& state, int deviceId) {
 	AInputQueue_enqueueEvent(inputQueue, aie);
 }
 
-__attribute__((no_instrument_function, always_inline))
+__attribute__((no_instrument_function))
 void pollPad() {
 	// Loop through all potential controllers
 	for (int i = 0; i < 4; i++) {
