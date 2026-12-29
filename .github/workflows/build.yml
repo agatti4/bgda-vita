@@ -18,15 +18,15 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
-      - name: Pull VitaSDK SoftFP Docker image
-        run: docker pull vitasdk/vitasdk-softfp:latest
+      - name: Build VitaSDK image from Dockerfile
+        run: docker build --platform linux/amd64 -t bgda-sdk - < Dockerfile
 
       - name: Build in VitaSDK container
         run: |
           docker run --platform linux/amd64 --rm \
             -v "$GITHUB_WORKSPACE:/vita-dev/bgda-vita" \
             -w /vita-dev/bgda-vita \
-            vitasdk/vitasdk-softfp:latest \
+            bgda-sdk \
             /bin/bash -c "
               set -e
               git config --global --add safe.directory '*'
