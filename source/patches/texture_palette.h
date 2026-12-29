@@ -19,7 +19,9 @@ SceGxmTexture* vglGetGxmTexture(GLenum target);
 void vglSetTexPalette(SceGxmTexture *texture, void *data);
 
 // SCE GXM constants
+#ifndef SCE_GXM_PALETTE_ALIGNMENT
 #define SCE_GXM_PALETTE_ALIGNMENT 64
+#endif
 
 // OpenGL palette constants
 #ifndef GL_COLOR_TABLE
