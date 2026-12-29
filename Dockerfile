@@ -7,9 +7,9 @@ ENV PATH=/usr/local/vitasdk/bin:$PATH
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl git make cmake pkgconf python3 bzip2 xz-utils file
 
-# Toolchain built 2025-12-27, verified by checksum
-RUN curl -fsSL -o /tmp/sdk.tar.bz2 https://github.com/vitasdk-softfp/autobuilds/releases/download/master-linux-v2.22/vitasdk-x86_64-linux-gnu-2025-12-27_21-40-50.tar.bz2 \
-    && echo "653f566c4c42e6542ef50ab82f456dc583bd0571201d9f11dc31802626a59901  /tmp/sdk.tar.bz2" | sha256sum -c - \
+# Toolchain built 2026-3-29, verified by checksum
+RUN curl -fsSL -o /tmp/sdk.tar.bz2 https://github.com/vitasdk-softfp/autobuilds/releases/download/master-linux-v2.23/vitasdk-x86_64-linux-gnu-2026-03-29_13-36-57.tar.bz2 \
+    && echo "ba66df32c0a345f81310c1acd09454f7af87c7ef62d07629ef097126281735de  /tmp/sdk.tar.bz2" | sha256sum -c - \
     && mkdir -p $VITASDK \
     && tar xjf /tmp/sdk.tar.bz2 -C $VITASDK --strip-components=1 \
     && rm /tmp/sdk.tar.bz2
