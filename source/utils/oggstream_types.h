@@ -27,7 +27,7 @@ __attribute__((packed)) struct File { /* PlaceHolder Structure */
     int length;
     int startOffset;
     int ramFSptr;
-    uint position;
+    unsigned int position;
 };
 
 __attribute__((packed)) struct OggStream { /* PlaceHolder Structure */
@@ -56,7 +56,7 @@ struct __attribute__((packed)) SoundChannel {
     int pad3;
     struct OggStream *oggStreamPtr;
     int pad4;
-    uint pad5;
+    unsigned int pad5;
     uint8_t pad6[8];
     int bufferSize; /* Created by retype action */
     uint8_t pad7[348];

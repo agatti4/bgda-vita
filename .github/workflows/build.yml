@@ -13,13 +13,13 @@ jobs:
 
     steps:
       - name: Checkout repository (with submodules)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
 
       - name: Build VitaSDK image from Dockerfile
-        run: docker build --platform linux/amd64 -t bgda-sdk - < Dockerfile
+        run: docker build --platform linux/amd64 -t bgda-sdk .
 
       - name: Build in VitaSDK container
         run: |
@@ -36,7 +36,7 @@ jobs:
             "
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vita-build
           path: |

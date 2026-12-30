@@ -30,7 +30,6 @@ void __aeabi_memcpy(void *dest, const void *src, size_t n);
 #include "utils/logger.h"
 
 #include "utils/macros.h"
-#include "utils/existing_files.h"
 
 #include "patches/bgda_types.h"
 #include "patches/frustum_culling.h"
@@ -65,6 +64,8 @@ extern so_module so_mod_libxmv;
 #include <arm_neon.h>
 
 extern int log_profiler;
+extern char* existing_files[];
+extern int existing_files_len;
 
 // Global accumulator for cdProcess time tracking
 static float g_cdProcessTotalMs = 0.0f;
@@ -114,7 +115,7 @@ int coreAddTask(void *fn, int prio, char *name) {
 so_hook writeConfigDirect_hook;
 void writeConfigDirect() {}
 
-int compare_strings(const void *a, const void *b) {
+static int compare_strings(const void *a, const void *b) {
     return strcmp(*(const char **)a, *(const char **)b);
 }
 

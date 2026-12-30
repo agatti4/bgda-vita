@@ -9,6 +9,10 @@ The port works by loading the official Android ARMv7 executables in memory, reso
 By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.
 
 # Changelog
+### v1.07
+- Updated compiler and fixed warnings
+
+
 ### v1.06
 - Substantially improved video playback performance by passing YUV data directly to GXM, avoiding CPU color space conversion.
 - Added playstation button icons and PS Vita diagram in control settings screen. Notes:
@@ -104,24 +108,17 @@ mkdir vita-dev
 
 ---
 
-### 2. Pull the VitaSDK Docker image
+### 2. Build the VitaSDK Docker image
 
 ```bash
-docker pull vitasdk/vitasdk-softfp:latest
+docker build --platform linux/amd64 -t bgda-sdk .
 ```
 
 ---
 
 ### 3. Start the Docker container (first time only)
 
-```bash
-docker run -it \
-  --name vita-dev-sdk \
-  --platform linux/amd64 \
-  --volume "E:\vita-dev:/vita-dev" \
-  vitasdk/vitasdk-softfp:latest \
-  /bin/bash
-```
+docker run -it --name vita-dev-sdk --platform linux/amd64 -v "E:\vita-dev:/vita-dev" bgda-sdk bash
 
 > Adjust the host path (`E:\vita-dev`) to match your setup.
 
@@ -132,7 +129,7 @@ docker run -it \
 After the container has been created, use:
 
 ```bash
-docker exec -it vita-dev-sdk /bin/bash
+docker start -ai vita-dev-sdk
 ```
 
 Do **not** use `docker run` again.
