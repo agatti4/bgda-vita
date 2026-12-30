@@ -46,7 +46,7 @@
  }
  
  void gl_init() {
-    vglSetVertexPoolSize(32 * 1024 * 1024);
+    vglSetCircularPoolSize(32 * 1024 * 1024);
     vglSetParamBufferSize(12 * 1024 * 1024);
     vglWaitVblankStart(GL_FALSE);
     vglUseTripleBuffering(GL_FALSE);

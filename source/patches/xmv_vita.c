@@ -2,6 +2,7 @@
 
 #include <vitasdk.h>
 #include <vitaGL.h>
+#include <kubridge.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>

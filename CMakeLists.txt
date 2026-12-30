@@ -16,7 +16,7 @@ include("${VITASDK}/share/vita.cmake" REQUIRED)
 set(VITA_APP_NAME "Baldur's Gate: Dark Alliance")
 set(VITA_TITLEID "BGDA00001")
 set(VITA_VPKNAME "bgda")
-set(VITA_VERSION "01.07")
+set(VITA_VERSION "01.08")
 set(VITA_MKSFOEX_FLAGS "-d ATTRIBUTE2=12")
 
 set(CMAKE_C_STANDARD 17)
@@ -59,7 +59,7 @@ endif()
 option(RAZOR_PROFILER_ENABLED "Enable function instrumentation for profiling" OFF)
 
 # Base compiler flags without instrumentation
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -Wl,-q -O3 -ffast-math -mfloat-abi=softfp -Wno-deprecated -mfpu=neon -march=armv7-a -mtune=cortex-a9 -ftree-vectorize -fsingle-precision-constant -fno-omit-frame-pointer -save-temps=cwd -Wno-implicit-function-declaration")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -Wl,-q -Wl,--allow-multiple-definition -O3 -ffast-math -mfloat-abi=softfp -Wno-deprecated -mfpu=neon -march=armv7-a -mtune=cortex-a9 -ftree-vectorize -fsingle-precision-constant -fno-omit-frame-pointer -save-temps=cwd -Wno-implicit-function-declaration")
 string(REPLACE "-Wno-incompatible-pointer-types" "" CMAKE_C_FLAGS "${CMAKE_C_FLAGS}")
 set(CMAKE_CXX_FLAGS "${CMAKE_C_FLAGS} -std=gnu++20 -Wno-write-strings -Wno-psabi -Wl,-q -O3 -fno-omit-frame-pointer")
 

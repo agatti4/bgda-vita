@@ -25,6 +25,7 @@
 #include <psp2/kernel/clib.h>
 #include <psp2/kernel/dmac.h>
 #include <psp2/kernel/sysmem.h>
+#include <kubridge.h>
 #include <vitaGL.h>
 #include <stdio.h>
 #include <stdlib.h>
